@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem #26 (4 Cubes in F_3^n)"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of Ben Green's Open Problem #26
+    (Green26.green_26: 100 cubes in F_3^n sum to F_3^n) and Yang Yu's 2025/2026
+    4-cube breakthrough (Green26.green_26.variants.yu25: any 4 cubes in F_3^n
+    sum to F_3^n), matching FormalConjectures/GreensOpenProblems/26.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05D99", "15A03"]
+
+sources:
+  - title: "Additive Basis and Square-free Polynomials (Yang Yu, 2025)"
+    authors: ["Yang Yu"]
+    location: "https://arxiv.org/abs/2510.01300"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: "not-contacted"
+    note: "Establishes the 4-cube theorem over F_3^n via square-free polynomial algebras in characteristic 3 (Theorem 5, Lemma 6, Theorem 7) and Combinatorial Nullstellensatz."
+  - title: "100 Open Problems (Ben Green, Problem 26)"
+    authors: ["Ben Green"]
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "paper"
+    relationship: background
+    author_endorsement: "not-contacted"
+    note: "Original formulation asking whether the sum of 100 cubes in F_3^n equals F_3^n."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/26.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/26.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statements; Challenge.lean mirrors Green26.green_26 and Green26.green_26.variants.yu25 verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves both Green26.green_26.variants.yu25 (any 4 cubes in F_3^n
+    sum to all of F_3^n) and Green26.green_26 (any 100 cubes in F_3^n sum to all of
+    F_3^n, deduced directly from the 4-cube theorem since 0 lies in every cube).
+    Formalizes the square-free polynomial algebra SFAlg K, the derivation/elimination
+    machinery (Theorem 5, Lemma 6, Theorem 7 over a field of characteristic 3 with
+    transcendental elements), and an elementary Möbius-sum Combinatorial Nullstellensatz
+    over F_3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize Yang Yu's 2025 proof of Green26.green_26.variants.yu25 and Green26.green_26 in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors Green26.green_26 and Green26.green_26.variants.yu25 verbatim from FormalConjectures/GreensOpenProblems/26.lean using standard Mathlib definitions."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, and only the three standard Lean axioms."
+
+alignment:
+  namespace: Green26
+  statements:
+    - source: "Formal Conjectures Green26.green_26"
+      lean: "Green26.green_26"
+      module: "Solution"
+      status: "complete"
+    - source: "Formal Conjectures Green26.green_26.variants.yu25"
+      lean: "Green26.green_26.variants.yu25"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "Yang Yu, Ben Green, Formal Conjectures authors, Lean and Mathlib contributors."
