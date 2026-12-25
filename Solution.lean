@@ -3642,6 +3642,8 @@ private lemma mem_finset_sum_iff {ι α : Type*} [AddCommMonoid α]
 
 end CubesProof
 
+attribute [-instance] ZMod.instField
+
 /-- [Yu25] has solved the original problem (with 100 replaced by 4) -/
 theorem green_26.variants.yu25 :
     ∀ n : ℕ,
