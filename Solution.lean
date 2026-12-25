@@ -36,6 +36,8 @@ open scoped Pointwise
 
 namespace Green26
 
+attribute [-instance] ZMod.instField DFinsupp.instEquivLikeLinearEquiv
+
 /-- The standard cube in $\mathbb{F}_p^n$ is the set of points with coordinates in $\{0, 1\}$. -/
 def StandardCube {p : ℕ} [Fact p.Prime] (n : ℕ) : Set (𝔽 p n) :=
   {x | ∀ i, x i = 0 ∨ x i = 1}
@@ -2816,6 +2818,8 @@ end SFAlg
 /-! ### Section 6: From Theorem 7 to Four Cubes in 𝔽₃ⁿ (Yu25) and 100 Cubes (Green #26) -/
 
 section CubesProof
+
+attribute [instance] ZMod.instField
 
 open SFAlg
 
