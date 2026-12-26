@@ -23,6 +23,10 @@ The formalization implements Yang Yu's square-free polynomial algebra method in 
 
 ## References
 
-- Y. Yu, *Additive Basis and Square-free Polynomials*, [arXiv:2510.01300](https://arxiv.org/abs/2510.01300) (2025).
+- Y. Yu, *The Permanent Rank of a Matrix (Part Three) Note on the Additive Basis Conjecture*, [arXiv:2510.01300](https://arxiv.org/abs/2510.01300) (2025).
 - B. Green, *100 Open Problems*, Problem 26, [open-problems.pdf](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf).
 - Author / Maintainer: 洪浩淼 (Hong Haomiao)
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.
